@@ -1,0 +1,53 @@
+cd D:\D1\Hello
+
+# 1. 预处理：展开头文件、宏，处理条件编译
+gcc -E hello.c -o hello.i
+gcc -E message.c -o message.i
+
+# 2. 编译：生成汇编文件
+gcc -S hello.i -o hello.s
+gcc -S message.i -o message.s
+
+# 3. 汇编：生成目标文件
+gcc -c hello.s -o hello.o
+gcc -c message.s -o message.o
+
+# 4. 链接：组合目标文件与所需运行库
+gcc hello.o message.o -o hello.exe
+
+# 5. 运行
+.\hello.exe
+
+
+# 可以通过命令行定义宏，开启功能
+gcc -Dfunctional -E message.c -o message.i
+gcc -S message.i -o message.s
+gcc -c message.s -o message.o
+gcc hello.o message.o -o hello.exe
+
+
+# 可以直接构建，让 GCC 连续完成这些步骤
+# 关闭功能
+gcc hello.c message.c -o hello.exe
+# 开启功能
+gcc -Dfunctional hello.c message.c -o hello.exe
+
+# 环境
+gcc -v 与 路径D:\<gcc路径>\mingw64\bin\gcc.exe -v 等价
+
+
+
+# 更改终端输出编码
+notepad $PROFILE
+
+# 添加配置
+
+# 统一使用 UTF-8，不带 BOM
+$utf8Encoding = [System.Text.UTF8Encoding]::new($false)
+
+# 控制台输入、输出编码
+[Console]::InputEncoding = $utf8Encoding
+[Console]::OutputEncoding = $utf8Encoding
+
+# PowerShell 通过管道向外部程序发送文本时的编码
+$OutputEncoding = $utf8Encoding

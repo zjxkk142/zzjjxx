@@ -1,0 +1,5 @@
+&alice
+&alice.id
+&alice.name[0]
+&alice.score
+sizeof(Student)

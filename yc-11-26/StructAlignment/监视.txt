@@ -1,0 +1,11 @@
+&a
+&a.gender
+&a.id
+&a.grade
+sizeof(a)
+
+&b
+&b.gender
+&b.grade
+&b.id
+sizeof(b)
