@@ -60,6 +60,7 @@ void order_tea() {
 
     // 临时写死一句茶饮信息，方便查看效果
     printf("奶茶：珍珠奶茶，价格：6，温度：热，甜度：3分糖，小料：芋圆、仙草\n");
+    printSeparator();
     printSubheading("请设置奶茶：");
 
     do {
