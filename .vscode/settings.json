@@ -1,0 +1,13 @@
+{
+    // 自动保存：这样 Ctrl+Shift+B 编译的一定是你刚敲的代码
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 500,
+
+    // 打开 C/C++ 插件的红波浪线和「问题」面板：
+    // 敲错字（少分号、名字打错）能立刻看到提示。
+    // 注意它可能残留上一轮的旧提示，最终以终端 Ctrl+Shift+B 为准。
+    "C_Cpp.errorSquiggles": "enabled",
+
+    // 存文件时用不带 BOM 的 UTF-8，避免某些编译器对 BOM 报奇怪的错
+    "files.encoding": "utf8"
+}

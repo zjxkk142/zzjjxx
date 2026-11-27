@@ -1,0 +1,51 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "编译",
+            "type": "shell",
+            "command": "${workspaceFolder}\\.vscode\\run.cmd",
+            "args": [
+                "${fileDirname}",
+                "build"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "group": "build",
+            "detail": "只编译当前文件所在文件夹（给 F5 用）"
+        },
+        {
+            "label": "编译并运行",
+            "type": "shell",
+            "command": "${workspaceFolder}\\.vscode\\run.cmd",
+            "args": [
+                "${fileDirname}"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "编译当前文件所在文件夹里所有 .c，然后运行 main.exe"
+        }
+    ]
+}
