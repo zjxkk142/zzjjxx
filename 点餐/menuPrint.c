@@ -2,15 +2,36 @@
 #include <windows.h>
 #include "menuPrint.h"
 
-// 控制台颜色：红=4 绿=2 蓝=1 亮=8，按位或组合
-#define COLOR_DEFAULT (FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE)
-#define COLOR_HEADING (FOREGROUND_GREEN | FOREGROUND_BLUE | FOREGROUND_INTENSITY)  // 亮青
-#define COLOR_SUBHEAD (FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY)   // 亮黄
-#define COLOR_NUMBER  (FOREGROUND_GREEN | FOREGROUND_INTENSITY)                    // 亮绿
-#define COLOR_SEP     (FOREGROUND_BLUE | FOREGROUND_INTENSITY)                     // 暗蓝
-#define COLOR_STRAW   (FOREGROUND_RED | FOREGROUND_INTENSITY)                      // 亮红（吸管）
-#define COLOR_BOBA    (FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY)   // 亮黄（珍珠）
-#define COLOR_DIM     (FOREGROUND_INTENSITY)                                       // 暗灰（说明文字）
+// ============ 颜色表：数字就是控制台的颜色编号 ============
+// 0黑 1蓝 2绿 3青 4红 5紫 6黄 7白
+// 8灰 9亮蓝 10亮绿 11亮青 12亮红 13亮紫 14亮黄 15亮白
+#define BLACK           0
+#define BLUE            1
+#define GREEN           2
+#define CYAN            3
+#define RED             4
+#define MAGENTA         5
+#define YELLOW          6
+#define WHITE           7
+#define GRAY            8
+#define BRIGHT_BLUE     9
+#define BRIGHT_GREEN    10
+#define BRIGHT_CYAN     11
+#define BRIGHT_RED      12
+#define BRIGHT_MAGENTA  13
+#define BRIGHT_YELLOW   14
+#define BRIGHT_WHITE    15
+
+// ============ 配色区：想换颜色，只改下面这几行 ============
+// 等号右边填颜色表里的任意一个，比如把 BRIGHT_WHITE 改成 BRIGHT_RED
+#define COLOR_DEFAULT  WHITE           // 普通文字
+#define COLOR_HEADING  BRIGHT_CYAN     // 标题
+#define COLOR_SUBHEAD  BRIGHT_YELLOW   // 子标题
+#define COLOR_NUMBER   BRIGHT_GREEN    // 选项编号
+#define COLOR_SEP      BRIGHT_BLUE     // 分隔线
+#define COLOR_STRAW    BRIGHT_WHITE    // 吸管
+#define COLOR_BOBA     BRIGHT_YELLOW   // 珍珠
+#define COLOR_DIM      GRAY            // 说明文字
 
 static HANDLE g_hOut = INVALID_HANDLE_VALUE;
 
@@ -58,8 +79,12 @@ void printLogo(void) {
     printf("\n           ||\n");
     printf("           ||\n");
 
-    setColor(COLOR_HEADING);                  // 杯盖
-    printf("    _______||_______\n");
+    setColor(COLOR_HEADING);                  // 杯盖（中间留出吸管的位置）
+    printf("    _______");
+    setColor(COLOR_STRAW);
+    printf("||");
+    setColor(COLOR_HEADING);
+    printf("_______\n");
 
     setColor(COLOR_HEADING);                  // 杯身
     printf("    /              \\\n");
